@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta property="og:title" content="onmeasure — Custom software for real operations"/>
+<meta property="og:description" content="We turn manual processes — spreadsheets, WhatsApp threads, workarounds — into software that actually fits your business."/>
+<meta property="og:type" content="website"/>
+<title>onmeasure — Custom software for real operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0D0F14; --ink2: #3A3D47; --muted: #7A7E8A;
+    --surface: #F4F5F7; --white: #FFFFFF;
+    --accent: #1A56FF; --accent2: #00C896; --border: #E2E4EA;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; height: 68px; background: rgba(13,15,20,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -1px; }
+  .nav-logo-on { color: var(--white); }
+  .nav-logo-measure { color: var(--accent2); }
+  .nav-cta { background: var(--accent); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 9px 22px; border-radius: 6px; text-decoration: none; transition: opacity 0.2s; letter-spacing: 0.2px; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 5vw 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(26,86,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26,86,255,0.05) 1px, transparent 1px); background-size: 48px 48px; }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(26,86,255,0.15) 0%, transparent 65%); top: -150px; right: -150px; pointer-events: none; }
+  .hero-glow2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(0,200,150,0.1) 0%, transparent 65%); bottom: -50px; left: 5%; pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(26,86,255,0.12); border: 1px solid rgba(26,86,255,0.25); color: #6B9FFF; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; margin-bottom: 36px; animation: fadeUp 0.6s ease both; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(42px, 6.5vw, 76px); line-height: 1.02; letter-spacing: -2.5px; color: var(--white); margin-bottom: 28px; animation: fadeUp 0.6s 0.1s ease both; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h1 .green { color: var(--accent2); }
+  .hero-sub { font-size: clamp(16px, 1.8vw, 19px); font-weight: 300; color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 48px; line-height: 1.75; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--accent); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; padding: 14px 32px; border-radius: 8px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,86,255,0.4); }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.65); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; padding: 14px 32px; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.15); transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+  /* HERO STATS */
+  .hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, auto); gap: 0; margin-top: 72px; animation: fadeUp 0.6s 0.5s ease both; max-width: 640px; }
+  .stat-item { padding: 32px 48px 32px 0; }
+  .stat-item:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.07); margin-right: 48px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; color: var(--white); letter-spacing: -3px; line-height: 1; margin-bottom: 8px; }
+  .stat-num .unit { font-size: 32px; color: var(--accent2); letter-spacing: -1px; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.35); font-weight: 300; letter-spacing: 0.2px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTIONS */
+  section { padding: 96px 5vw; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px; color: var(--ink); }
+  .section-sub { font-size: 17px; color: var(--muted); font-weight: 300; max-width: 560px; margin-bottom: 64px; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--surface); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; }
+  .step { background: var(--white); padding: 40px 32px; }
+  .step:first-child { border-radius: 12px 0 0 12px; }
+  .step:last-child { border-radius: 0 12px 12px 0; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: #C8CDD8; line-height: 1; margin-bottom: 20px; }
+  .step h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+  .step p { font-size: 14px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* SOLUTIONS */
+  .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+  .solution-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--white); cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    overflow: hidden;
+  }
+  .solution-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); border-color: rgba(26,86,255,0.2); }
+  .solution-card.open { border-color: rgba(26,86,255,0.3); box-shadow: 0 12px 40px rgba(26,86,255,0.08); }
+
+  .card-header { padding: 28px 28px 24px; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; background: #EEF3FF; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .card-chevron { width: 28px; height: 28px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; transition: transform 0.3s, background 0.2s; flex-shrink: 0; }
+  .solution-card.open .card-chevron { transform: rotate(180deg); background: #EEF3FF; color: var(--accent); }
+  .card-niche { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--ink); letter-spacing: -0.4px; line-height: 1.2; }
+  .card-problem { font-size: 13px; color: var(--muted); font-style: italic; font-weight: 300; padding-left: 12px; border-left: 2px solid #E2E4EA; line-height: 1.6; margin-bottom: 16px; }
+  .card-features { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .card-features li { font-size: 13px; color: var(--ink2); display: flex; align-items: flex-start; gap: 8px; }
+  .card-features li::before { content: '→'; color: var(--accent2); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+
+  /* CARD DETAIL — visual UI mockup */
+  .card-detail { display: none; border-top: 1px solid var(--border); background: #F8F9FC; }
+  .card-detail.open { display: block; }
+  .detail-header { padding: 20px 28px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .detail-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .detail-tag { font-size: 11px; font-weight: 500; color: var(--accent2); background: rgba(0,200,150,0.1); padding: 3px 10px; border-radius: 100px; }
+  .detail-body { padding: 0 28px 24px; }
+  .detail-context { font-size: 13px; color: var(--ink2); line-height: 1.7; font-weight: 300; margin-bottom: 16px; }
+
+  /* BEFORE / AFTER */
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .before-block, .after-block { padding: 12px 14px; border-radius: 8px; }
+  .before-block { background: #FEF2F2; border: 1px solid #FECACA; }
+  .after-block { background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .ba-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; color: #A32D2D; }
+  .ba-label.after { color: #166534; }
+  .ba-text { font-size: 12px; line-height: 1.65; color: var(--ink2); font-weight: 300; }
+
+  /* MINI UI SCREENS */
+  .ui-screen { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .ui-titlebar { background: #F0F2F8; padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+  .ui-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ui-title { font-size: 12px; font-weight: 500; color: var(--ink2); margin-left: 4px; }
+  .ui-body { padding: 14px; }
+  .ui-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; }
+  .ui-row:last-child { margin-bottom: 0; }
+  .ui-row-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+  .ui-row-shifts { display: flex; gap: 3px; }
+  .ui-shift { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
+  .shift-m { background: #E1F5EE; color: #0F6E56; }
+  .shift-n { background: #EEF3FF; color: #185FA5; }
+  .shift-off { background: #FEF2F2; color: #A32D2D; }
+  .ui-alert { margin-top: 10px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #92400E; display: flex; gap: 6px; align-items: flex-start; }
+  .ui-success { margin-top: 6px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #166534; display: flex; gap: 6px; }
+  .ui-metric { display: flex; gap: 8px; margin-top: 12px; }
+  .ui-metric-item { flex: 1; background: var(--surface); border-radius: 8px; padding: 10px 12px; }
+  .ui-metric-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.5px; }
+  .ui-metric-val .good { color: var(--accent2); }
+  .ui-metric-val .bad { color: #E24B4A; }
+  .ui-metric-lbl { font-size: 10px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+  .ui-pipeline { display: flex; gap: 6px; }
+  .ui-col { flex: 1; }
+  .ui-col-hdr { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; padding: 0 2px; }
+  .ui-deal { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 7px 8px; margin-bottom: 4px; }
+  .ui-deal-name { font-size: 11px; font-weight: 500; color: var(--ink); }
+  .ui-deal-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .ui-deal.warn { border-color: #FDE68A; background: #FFFBEB; }
+  .ui-deal.warn .ui-deal-sub { color: #92400E; }
+  .ui-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 100px; margin-top: 4px; }
+  .badge-green { background: #E1F5EE; color: #0F6E56; }
+  .badge-red { background: #FEF2F2; color: #A32D2D; }
+  .badge-yellow { background: #FFFBEB; color: #92400E; }
+  .ui-vendor-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; background: var(--white); border: 1px solid var(--border); }
+  .ui-vendor-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+  .ui-vendor-row.ok { border-color: #BBF7D0; background: #F0FDF4; }
+  .ui-vendor-row.warn { border-color: #FDE68A; background: #FFFBEB; }
+  .ui-vendor-row.err { border-color: #FECACA; background: #FEF2F2; }
+  .ui-booking-slot { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 4px; }
+  .ui-slot-time { font-size: 12px; font-weight: 600; color: var(--ink); min-width: 44px; }
+  .ui-slot-name { font-size: 12px; color: var(--ink2); flex: 1; padding: 0 10px; }
+  .ui-slot-status { font-size: 10px; font-weight: 500; }
+  .ui-route-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 4px; }
+  .ui-route-num { font-size: 11px; font-weight: 700; color: var(--accent); min-width: 48px; }
+  .ui-route-info { flex: 1; }
+  .ui-route-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+  .ui-route-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .ui-auto-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 4px; }
+  .ui-auto-icon { font-size: 14px; flex-shrink: 0; }
+  .ui-auto-text { font-size: 12px; color: var(--ink2); flex: 1; }
+  .ui-auto-badge { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 100px; background: #E1F5EE; color: #0F6E56; white-space: nowrap; }
+
+  /* WHY */
+  .why { background: var(--ink); }
+  .why .section-title { color: var(--white); }
+  .why .section-sub { color: rgba(255,255,255,0.45); }
+  .why .section-label { color: var(--accent2); }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .pillar { padding: 36px 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.03); transition: background 0.2s; }
+  .pillar:hover { background: rgba(255,255,255,0.06); }
+  .pillar-icon { font-size: 28px; margin-bottom: 16px; }
+  .pillar h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .pillar p { font-size: 14px; color: rgba(255,255,255,0.4); font-weight: 300; line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-left .section-title { margin-bottom: 16px; }
+  .contact-left p { font-size: 16px; color: var(--muted); font-weight: 300; margin-bottom: 40px; line-height: 1.7; }
+  .wpp-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; padding: 14px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.2s; }
+  .wpp-btn:hover { opacity: 0.88; }
+  .wpp-btn svg { width: 20px; height: 20px; fill: white; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  input, textarea { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; outline: none; transition: border-color 0.2s, background 0.2s; width: 100%; resize: none; }
+  input:focus, textarea:focus { border-color: var(--accent); background: var(--white); }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  .form-label { font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 4px; }
+  .field { display: flex; flex-direction: column; }
+  .submit-btn { background: var(--ink); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; padding: 14px; border-radius: 8px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; margin-top: 4px; }
+  .submit-btn:hover { background: #1A56FF; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 32px 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.25); font-weight: 300; }
+  .footer-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.5px; }
+  .footer-logo-on { color: var(--white); }
+  .footer-logo-measure { color: var(--accent2); }
+
+  @media (max-width: 768px) {
+    .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .step:first-child, .step:last-child { border-radius: 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .stat-num { font-size: 40px; }
+    .before-after { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo"><span class="nav-logo-on">on</span><span class="nav-logo-measure">measure</span></a>
+  <a href="#contact" class="nav-cta">Get in touch →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><div class="hero-grid"></div><div class="hero-glow"></div><div class="hero-glow2"></div></div>
+  <div class="hero-content">
+    <div class="hero-tag">Custom software development</div>
+    <h1>Software <em>built</em><br/>around <span class="green">your</span><br/>operation.</h1>
+    <p class="hero-sub">Your business runs on processes. We turn the messy ones — the spreadsheets, the WhatsApp threads, the manual workarounds — into tools that actually work.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a conversation</a>
+      <a href="#solutions" class="btn-ghost">See what we build</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">6<span class="unit">+</span></div>
+        <div class="stat-label">Industries we've shipped in</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4<span class="unit">wk</span></div>
+        <div class="stat-label">Average time to first working version</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Off-the-shelf software sold as custom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="section-label">How it works</div>
+  <div class="section-title">From problem to product,<br/>without the noise.</div>
+  <p class="section-sub">No long contracts, no bloated specs, no months of waiting. We move fast because we focus on what matters.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h3>You describe the problem</h3><p>Tell us what's slowing you down — a manual process, a coordination mess, a system that doesn't exist yet.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>We scope the solution</h3><p>We map out exactly what to build: features, flows, and what you don't need. No fluff.</p></div>
+    <div class="step"><div class="step-num">03</div><h3>We build and iterate</h3><p>You see progress fast. We adjust as we go, so the final product fits your reality.</p></div>
+    <div class="step"><div class="step-num">04</div><h3>You run it</h3><p>You get a tool your team can use from day one. We stay available for support and improvements.</p></div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="section-label">What we build</div>
+  <div class="section-title">Real problems.<br/>Real software.</div>
+  <p class="section-sub">Click any card to see what the solution looks like in practice.</p>
+  <div class="solutions-grid">
+
+    <!-- CARD 1: Shifts -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">🗓️</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Factories · Logistics · Healthcare · Hospitality</div>
+        <div class="card-title">Staff scheduling & shift management</div>
+        <p class="card-problem">"We coordinate 80 people through WhatsApp and three Excel files."</p>
+        <ul class="card-features">
+          <li>Shift change requests & approvals</li>
+          <li>Absence and coverage management</li>
+          <li>Vacation request workflows</li>
+          <li>Automatic notifications</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Logistics · 120 people</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A coordinator managed 120 drivers across 3 shifts using 4 WhatsApp groups and a shared Excel no one trusted. Every shift change was a back-and-forth thread. Coverage gaps were discovered the morning of, not the night before. The coordinator spent her Sunday evenings fixing the following week.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Drivers submit requests directly in the app. Supervisors approve in one tap. The system flags uncovered shifts automatically — before they become a problem.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Weekly schedule — Operations</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-row" style="background:#F8F9FC">
+                <span class="ui-row-name">Ana R.</span>
+                <div class="ui-row-shifts"><span class="ui-shift shift-m">M</span><span class="ui-shift shift-m">M</span><span class="ui-shift shift-off">Off</span><span class="ui-shift shift-m">M</span><span class="ui-shift shift-n">N</span></div>
+              </div>
+              <div class="ui-row">
+                <span class="ui-row-name">Luis M.</span>
+                <div class="ui-row-shifts"><span class="ui-shift shift-n">N</span><span class="ui-shift shift-n">N</span><span class="ui-shift shift-m">M</span><span class="ui-shift shift-off">Off</span><span class="ui-shift shift-m">M</span></div>
+              </div>
+              <div class="ui-row" style="background:#F8F9FC">
+                <span class="ui-row-name">Carla V.</span>
+                <div class="ui-row-shifts"><span class="ui-shift shift-m">M</span><span class="ui-shift shift-off">Off</span><span class="ui-shift shift-m">M</span><span class="ui-shift shift-n">N</span><span class="ui-shift shift-m">M</span></div>
+              </div>
+              <div class="ui-alert">⚠ Carla requested shift swap with Luis · <strong>Pending approval</strong></div>
+              <div class="ui-success">✅ Vacation approved: Pedro G. · Aug 12–19 · Team notified automatically</div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">–4h</span></div><div class="ui-metric-lbl">Saved per week, first month</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">0</span></div><div class="ui-metric-lbl">Last-minute coverage gaps</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">1 tap</span></div><div class="ui-metric-lbl">To approve any request</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Logistics -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">🚚</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Transport · Distribution · Field services</div>
+        <div class="card-title">Transport & logistics coordination</div>
+        <p class="card-problem">"We assign routes and drivers over the phone. No real-time visibility."</p>
+        <ul class="card-features">
+          <li>Vehicle and driver assignment</li>
+          <li>Live trip tracking</li>
+          <li>Route optimization</li>
+          <li>Automatic billing per trip</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Distribution · 35 vehicles</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A food distributor with 35 vehicles assigned routes every morning over the phone. Once drivers left, the dispatcher had no idea where anything was. Clients called asking for ETAs nobody could answer. Billing was done at end of day from handwritten notes — errors were routine.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Routes are assigned digitally the night before. The dispatcher sees every vehicle live. When a delay is detected, the client is notified automatically — before they even call.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Live routes — 34 active trips</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-route-row">
+                <span class="ui-route-num">Route 07</span>
+                <div class="ui-route-info"><div class="ui-route-name">Ramírez · Van 04</div><div class="ui-route-sub">● In transit — 3 of 8 stops · ETA: 14:23</div></div>
+                <span class="ui-badge badge-green">On time</span>
+              </div>
+              <div class="ui-route-row">
+                <span class="ui-route-num">Route 12</span>
+                <div class="ui-route-info"><div class="ui-route-name">González · Truck 02</div><div class="ui-route-sub">✅ Completed 14:05 · Invoice auto-generated</div></div>
+                <span class="ui-badge badge-green">Done</span>
+              </div>
+              <div class="ui-route-row" style="border-color:#FDE68A; background:#FFFBEB">
+                <span class="ui-route-num" style="color:#92400E">Route 19</span>
+                <div class="ui-route-info"><div class="ui-route-name" style="color:#92400E">Delay detected +40 min</div><div class="ui-route-sub">Client notified automatically</div></div>
+                <span class="ui-badge badge-yellow">Delayed</span>
+              </div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">–2h</span></div><div class="ui-metric-lbl">Daily dispatch calls eliminated</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">0</span></div><div class="ui-metric-lbl">Billing errors since launch</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">Live</span></div><div class="ui-metric-lbl">Visibility on every vehicle</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: CRM -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">📊</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Any business that sells services</div>
+        <div class="card-title">CRM for service businesses</div>
+        <p class="card-problem">"We lose leads because nobody followed up. Our pipeline lives in someone's head."</p>
+        <ul class="card-features">
+          <li>Lead tracking from first contact</li>
+          <li>Follow-up reminders</li>
+          <li>Visual sales pipeline</li>
+          <li>Reports and conversion metrics</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Consulting firm · 6-person sales team</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A 6-person consulting firm tracked every prospect in a shared Google Sheet. Follow-ups depended entirely on whoever remembered. After a demo, leads would go cold for weeks. Nobody knew which deals were hot and which were dead. They only realized they'd lost a client when the competitor announced the contract.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Every lead has an owner, a stage, and a next action. The system flags when a contact hasn't heard from anyone in too long. The team starts every morning knowing exactly who to call.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Pipeline — This week</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-pipeline">
+                <div class="ui-col">
+                  <div class="ui-col-hdr">🔵 New (4)</div>
+                  <div class="ui-deal"><div class="ui-deal-name">Empresa ABC</div><div class="ui-deal-sub">First contact today</div></div>
+                  <div class="ui-deal"><div class="ui-deal-name">Retail Co.</div><div class="ui-deal-sub">Demo Fri 10am</div></div>
+                </div>
+                <div class="ui-col">
+                  <div class="ui-col-hdr">🟡 Active (7)</div>
+                  <div class="ui-deal warn"><div class="ui-deal-name">Fernández & Asoc</div><div class="ui-deal-sub">⚠ No contact 8 days</div><span class="ui-badge badge-yellow">Reminder sent</span></div>
+                </div>
+                <div class="ui-col">
+                  <div class="ui-col-hdr">🟢 Won (3)</div>
+                  <div class="ui-deal" style="border-color:#BBF7D0;background:#F0FDF4"><div class="ui-deal-name">$28,400</div><div class="ui-deal-sub">This month</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">+28%</span></div><div class="ui-metric-lbl">Close rate, within 90 days</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">0</span></div><div class="ui-metric-lbl">Leads lost to silence</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">Full</span></div><div class="ui-metric-lbl">Pipeline visibility, always</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Vendors -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">📁</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Construction · Industry · Hospitals</div>
+        <div class="card-title">Vendor & document management</div>
+        <p class="card-problem">"A supplier's insurance expired and nobody caught it until there was an incident."</p>
+        <ul class="card-features">
+          <li>Expiration alerts for contracts & permits</li>
+          <li>Document upload and validation</li>
+          <li>Automated compliance checks</li>
+          <li>Compliance dashboard per vendor</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Construction · 60+ subcontractors</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A mid-size construction company managed compliance for 60+ subcontractors through email threads and physical folders. An insurance expired unnoticed. A subcontractor kept working on site for 3 weeks without valid coverage. The incident cost them a work stoppage and a fine — both avoidable.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Every document has an expiry date tracked automatically. Vendors get reminders before anything expires. If they don't renew, access is blocked — no manual oversight needed.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Vendor compliance dashboard</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-vendor-row ok"><span class="ui-vendor-name">Constructora Norte</span><span class="ui-badge badge-green">✓ All valid</span></div>
+              <div class="ui-vendor-row ok"><span class="ui-vendor-name">Eléctrica Sur</span><span class="ui-badge badge-green">✓ All valid</span></div>
+              <div class="ui-vendor-row warn">
+                <div><div class="ui-vendor-name">Plomería Central</div><div style="font-size:10px;color:#92400E;margin-top:2px">Insurance expires in 12 days · Reminder sent to vendor</div></div>
+                <span class="ui-badge badge-yellow">⚠ Expiring</span>
+              </div>
+              <div class="ui-vendor-row err">
+                <div><div class="ui-vendor-name">Andamios SA</div><div style="font-size:10px;color:#A32D2D;margin-top:2px">Safety permit expired Aug 3 · Work order blocked automatically</div></div>
+                <span class="ui-badge badge-red">✕ Blocked</span>
+              </div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">0</span></div><div class="ui-metric-lbl">Expired docs in 6 months</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">Auto</span></div><div class="ui-metric-lbl">Block on expiry, no manual check</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">2×</span></div><div class="ui-metric-lbl">Vendors managed, same team</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Bookings -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">📅</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Clinics · Legal · Beauty · Auto repair</div>
+        <div class="card-title">Online booking & appointments</div>
+        <p class="card-problem">"Our receptionist spends 3 hours a day on the phone confirming appointments."</p>
+        <ul class="card-features">
+          <li>Self-service online booking</li>
+          <li>Automatic reminders via email/SMS</li>
+          <li>Easy rescheduling flow</li>
+          <li>Payment collection at booking</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Dental clinic · 4 practitioners</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A dental clinic with 4 practitioners handled every booking by phone. The receptionist spent 3+ hours daily confirming, rescheduling, and chasing no-shows. No-show rate was 22% — one in five appointments simply didn't happen. Empty slots couldn't be filled because there was no waitlist system.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Patients book online in under 2 minutes. Reminders go out automatically 24h before. When someone cancels, the next person on the waitlist gets notified instantly. The receptionist now focuses entirely on patients in the room.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Today's agenda — Dr. Méndez</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-booking-slot">
+                <span class="ui-slot-time">09:00</span>
+                <span class="ui-slot-name">García, Laura · Check-up</span>
+                <span class="ui-slot-status" style="color:#0F6E56">✓ Confirmed</span>
+              </div>
+              <div class="ui-booking-slot">
+                <span class="ui-slot-time">10:30</span>
+                <span class="ui-slot-name">Torres, Martín · Cleaning</span>
+                <span class="ui-slot-status" style="color:#185FA5">💳 Paid $80</span>
+              </div>
+              <div class="ui-booking-slot" style="border-color:#BBF7D0;background:#F0FDF4">
+                <span class="ui-slot-time">12:00</span>
+                <span class="ui-slot-name" style="color:#0F6E56">Available · 2 waitlist patients notified</span>
+                <span class="ui-slot-status" style="color:#0F6E56">Auto</span>
+              </div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">4%</span></div><div class="ui-metric-lbl">No-show rate (was 22%)</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">87%</span></div><div class="ui-metric-lbl">Bookings made online</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">–3h</span></div><div class="ui-metric-lbl">Receptionist phone time/day</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Stock control -->
+    <div class="solution-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-top">
+          <div class="card-icon">📦</div>
+          <div class="card-chevron">▾</div>
+        </div>
+        <div class="card-niche">Retail · Wholesale · Manufacturing · Food & beverage</div>
+        <div class="card-title">Inventory & stock control</div>
+        <p class="card-problem">"We don't know what we actually have until someone physically goes to check."</p>
+        <ul class="card-features">
+          <li>Real-time stock levels per location</li>
+          <li>Low stock alerts and reorder triggers</li>
+          <li>Incoming and outgoing movement log</li>
+          <li>Supplier orders and receiving flow</li>
+        </ul>
+      </div>
+      <div class="card-detail">
+        <div class="detail-header">
+          <span class="detail-label">Example in practice</span>
+          <span class="detail-tag">Real case · Wholesale · 3 warehouses</span>
+        </div>
+        <div class="detail-body">
+          <div class="before-after">
+            <div class="before-block">
+              <div class="ba-label">Before</div>
+              <div class="ba-text">A wholesale distributor managed inventory across 3 warehouses in separate Excel files, each updated manually. Nobody had a real-time view of total stock. Products ran out without warning. Sales reps would promise delivery on items that were already gone. The reconciliation at month-end took two full days.</div>
+            </div>
+            <div class="after-block">
+              <div class="ba-label after">After</div>
+              <div class="ba-text">Every movement — incoming, outgoing, transfers — updates the dashboard instantly. When stock drops below the minimum, the system triggers a purchase order automatically. No more surprises, no more manual counting.</div>
+            </div>
+          </div>
+          <div class="ui-screen">
+            <div class="ui-titlebar">
+              <div class="ui-dot" style="background:#E24B4A"></div>
+              <div class="ui-dot" style="background:#EF9F27"></div>
+              <div class="ui-dot" style="background:#639922"></div>
+              <span class="ui-title">Stock dashboard — All locations</span>
+            </div>
+            <div class="ui-body">
+              <div class="ui-vendor-row ok">
+                <div><div class="ui-vendor-name">Product A — 340 units</div><div style="font-size:10px;color:#166534;margin-top:2px">Warehouses 1 & 2 · Updated 10 min ago</div></div>
+                <span class="ui-badge badge-green">● In stock</span>
+              </div>
+              <div class="ui-vendor-row warn">
+                <div><div class="ui-vendor-name">Product B — 12 units</div><div style="font-size:10px;color:#92400E;margin-top:2px">Below minimum (50) · Reorder sent to supplier</div></div>
+                <span class="ui-badge badge-yellow">⚠ Low</span>
+              </div>
+              <div class="ui-vendor-row err">
+                <div><div class="ui-vendor-name">Product C — 0 units</div><div style="font-size:10px;color:#A32D2D;margin-top:2px">Out of stock · Sales team notified automatically</div></div>
+                <span class="ui-badge badge-red">✕ Out</span>
+              </div>
+              <div class="ui-auto-row" style="margin-top:8px">
+                <span class="ui-auto-icon">📋</span>
+                <div class="ui-auto-text"><strong>Purchase order #47</strong> — 200 units Product B<br/><span style="font-size:10px;color:var(--muted)">Auto-generated · Awaiting supplier confirmation</span></div>
+                <span class="ui-auto-badge">Pending</span>
+              </div>
+            </div>
+          </div>
+          <div class="ui-metric">
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">–75%</span></div><div class="ui-metric-lbl">Stock-outs in first 60 days</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">Live</span></div><div class="ui-metric-lbl">Across all locations, always</div></div>
+            <div class="ui-metric-item"><div class="ui-metric-val"><span class="good">Auto</span></div><div class="ui-metric-lbl">Reorders, no manual trigger</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="why">
+  <div class="section-label">Why work with us</div>
+  <div class="section-title" style="color:white">Got a problem?<br/>We'll find the fix.</div>
+  <p class="section-sub">Not an agency. Not a template. Just a solution built around your operation.</p>
+  <div class="pillars">
+    <div class="pillar"><div class="pillar-icon">🎯</div><h3>You talk to the builder</h3><p>No account managers, no ticket queues. You work directly with the person writing your software.</p></div>
+    <div class="pillar"><div class="pillar-icon">⚡</div><h3>Weeks, not months</h3><p>We skip the bloated process. You get working software fast and iterate from real use.</p></div>
+    <div class="pillar"><div class="pillar-icon">🔧</div><h3>Built around your operation</h3><p>We build around how your business actually works — your terms, your workflow, not ours.</p></div>
+    <div class="pillar"><div class="pillar-icon">📐</div><h3>Only what you need</h3><p>No bloated features, no unnecessary complexity. We scope precisely what solves the problem.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="section-label">Get in touch</div>
+      <div class="section-title">Tell us what's<br/>slowing you down.</div>
+      <p>You don't need a spec. Just describe the problem and we'll figure out together whether software is the right answer — and what that could look like.</p>
+      <a href="https://wa.me/541136696152?text=Hi!%20I%20found%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20software%20solution." class="wpp-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-right">
+      <div data-fs-success style="display:none; background:#EAFAF4; border:1px solid #A3E6CC; color:#0F6E56; border-radius:8px; padding:16px; font-size:14px; text-align:center; margin-bottom:16px;">✓ Message sent. We'll get back to you within 24 hours.</div>
+      <div data-fs-error style="display:none; background:#FEF2F2; border:1px solid #FCA5A5; color:#991B1B; border-radius:8px; padding:16px; font-size:14px; margin-bottom:16px;"></div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="field"><label class="form-label">Your name</label><input type="text" name="name" placeholder="Jane Smith" data-fs-field required/><span data-fs-error="name" style="font-size:12px;color:#DC2626"></span></div>
+          <div class="field"><label class="form-label">Email</label><input type="email" name="email" placeholder="jane@company.com" data-fs-field required/><span data-fs-error="email" style="font-size:12px;color:#DC2626"></span></div>
+        </div>
+        <div class="field"><label class="form-label">Company / industry</label><input type="text" name="company" placeholder="e.g. Logistics company, 40 employees" data-fs-field/></div>
+        <div class="field"><label class="form-label">What problem do you want to solve?</label><textarea name="message" rows="5" placeholder="Describe the process or pain point, even roughly. No need for a spec." data-fs-field required></textarea><span data-fs-error="message" style="font-size:12px;color:#DC2626"></span></div>
+        <button type="submit" class="submit-btn" data-fs-submit-btn>Send message →</button>
+      </form>
+      <script>window.formspree=window.formspree||function(){(formspree.q=formspree.q||[]).push(arguments)};formspree('initForm',{formElement:'#contactForm',formId:'mrednqbq'});</script>
+      <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo"><span class="footer-logo-on">on</span><span class="footer-logo-measure">measure</span></a>
+  <p>© 2025 · Custom software for real operations</p>
+</footer>
+
+<script>
+  function toggleCard(card) {
+    const detail = card.querySelector('.card-detail');
+    const isOpen = card.classList.contains('open');
+    card.classList.toggle('open', !isOpen);
+    detail.classList.toggle('open', !isOpen);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.solution-card, .pillar, .step').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
